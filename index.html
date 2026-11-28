@@ -32,14 +32,6 @@ body.lock{overflow:hidden}
 button{touch-action:manipulation}
 @keyframes fade{to{opacity:1}}
 
-/* ambient blobs */
-.blobs{position:fixed;top:-220px;bottom:-220px;left:0;right:0;z-index:-1;overflow:hidden;pointer-events:none}
-.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.4;animation:float 18s ease-in-out infinite}
-.b1{width:380px;height:380px;background:#EBC3BB;top:-80px;left:-100px}
-.b2{width:320px;height:320px;background:#E8D5BE;top:45%;right:-120px;animation-delay:-6s}
-.b3{width:340px;height:340px;background:#D9B4B8;bottom:-100px;left:10%;animation-delay:-12s}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-50px) scale(1.12)}}
-
 /* background gradient */
 .back{position:fixed;top:-220px;bottom:-220px;left:0;right:0;z-index:-2;background:var(--grad)}
 
@@ -57,24 +49,23 @@ button{touch-action:manipulation}
   transform:translateY(calc(var(--p) * -24px)) scale(calc(1 - var(--p) * .42));transform-origin:center center;will-change:transform}
 
 /* intro */
-.intro{text-align:center;padding:calc(var(--top) + 120px) 20px 0;margin-bottom:56px;animation:rise 1s var(--ease) .3s both}
-.intro small{display:block;font-size:10px;letter-spacing:5px;text-transform:uppercase;opacity:.8;margin-bottom:12px}
-.intro h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:36px;letter-spacing:2px;line-height:1}
+.intro{text-align:center;padding:calc(var(--top) + 124px) 20px 0;margin-bottom:44px;animation:rise 1s var(--ease) .3s both}
+.intro small{display:block;font-size:10px;letter-spacing:5px;text-transform:uppercase;opacity:.75;margin-bottom:14px}
+.intro h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:40px;letter-spacing:2px;line-height:1}
 .intro h1 em{font-style:italic;color:#8F5249}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
 /* feed */
-.feed{max-width:520px;margin:0 auto;padding:0 16px 20px}
-.shot{position:relative;margin-bottom:64px;padding:12px;border-radius:38px;
-  background:var(--glass);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--glass-b);box-shadow:0 26px 60px rgba(50,25,22,.38);
-  opacity:0;transform:translateY(40px) scale(.96);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.feed{max-width:500px;margin:0 auto;padding:0 18px 8px}
+.shot{position:relative;margin-bottom:44px;padding:10px;border-radius:34px;
+  background:var(--glass);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--glass-b);box-shadow:0 18px 44px rgba(50,25,22,.22);
+  opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .shot.in{opacity:1;transform:none}
-.frame{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;
+.frame{position:relative;aspect-ratio:4/5;border-radius:26px;overflow:hidden;
   background:linear-gradient(145deg,#EBC3BB,#E8D5BE 55%,#D9B4B8);display:grid;place-items:center;
-  font-family:'Cormorant Garamond',serif;font-size:64px;letter-spacing:6px;color:rgba(42,34,32,.35);
-  transform:translateY(36px) scale(.9);filter:blur(14px);opacity:0;
-  transition:transform 1.1s var(--ease) .12s,filter 1s ease .12s,opacity .8s ease .12s;box-shadow:0 30px 60px rgba(120,80,70,0)}
-.shot.in .frame{transform:none;filter:blur(0);opacity:1;box-shadow:0 18px 40px rgba(50,25,22,.4)}
+  font-family:'Cormorant Garamond',serif;font-size:48px;letter-spacing:6px;color:rgba(42,34,32,.22);
+  clip-path:inset(8% 0 0 0 round 26px);transition:clip-path 1.1s var(--ease) .1s}
+.shot.in .frame{clip-path:inset(0 0 0 0 round 26px)}
 /* two swipeable slides, kept inside the glass border */
 .slides{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:inherit}
 .slides::-webkit-scrollbar{display:none}
@@ -85,27 +76,36 @@ button{touch-action:manipulation}
 .dots i{display:block;width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.55);box-shadow:0 1px 6px rgba(50,25,22,.35);transition:width .35s var(--ease),background .3s}
 .dots i.on{width:20px;background:#fff}
 .dots.single{display:none}
-.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 8px 6px}
-.tag{font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;min-width:0;white-space:nowrap}
-.tag small{display:block;font-family:'Inter',sans-serif;font-style:normal;font-size:10px;letter-spacing:3px;text-transform:uppercase;opacity:.8;margin-bottom:3px}
-.acts{display:flex;gap:8px;flex-shrink:0}
-.btn{border:none;cursor:pointer;font-family:inherit;font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;padding:14px 20px;border-radius:40px;
-  background:var(--rose);color:#fff;box-shadow:0 8px 20px rgba(50,25,22,.25);transition:transform .3s var(--ease),background .3s,box-shadow .3s}
-.btn.ghost{background:rgba(255,255,255,.6);color:var(--ink);border:1px solid var(--glass-b)}
-.btn:active{transform:scale(.96)}
+/* caption, then the two actions on their own row: Book is the obvious one */
+.meta{padding:16px 6px 4px}
+.tag{font-family:'Cormorant Garamond',serif;font-size:23px;font-style:italic;line-height:1.1}
+.tag small{display:block;font-family:'Inter',sans-serif;font-style:normal;font-size:9.5px;letter-spacing:3px;text-transform:uppercase;opacity:.7;margin-bottom:5px}
+.acts{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;margin-top:14px}
+.btn{border:none;cursor:pointer;font-family:inherit;font-size:11px;font-weight:500;letter-spacing:2.2px;text-transform:uppercase;white-space:nowrap;min-height:48px;padding:0 12px;border-radius:40px;
+  background:var(--rose);color:#fff;box-shadow:0 6px 16px rgba(50,25,22,.18);transition:transform .35s var(--ease),background .3s,box-shadow .3s}
+.btn.ghost{background:rgba(255,255,255,.55);color:var(--ink);border:1px solid var(--glass-b);box-shadow:none}
+.btn:active{transform:scale(.97)}
 .btn:focus-visible,.path:focus-visible,.cat-top button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-@media (hover:hover){.btn:hover{background:var(--rose-d);transform:scale(1.05)}.btn.ghost:hover{background:rgba(255,255,255,.8)}}
-@media (max-width:370px){.btn{padding:13px 14px;letter-spacing:1.8px;font-size:10px}.tag{font-size:19px}}
+@media (hover:hover){.btn:hover{background:var(--rose-d);transform:translateY(-1px)}.btn.ghost:hover{background:rgba(255,255,255,.8)}}
+@media (max-width:370px){.btn{letter-spacing:1.5px;font-size:10px;padding:0 8px}}
+/* in a category the title already says Lashes / Nails */
+.cat .tag small{display:none}
 
-/* show more */
-.more{text-align:center;padding:10px 0 90px}
-.more .btn{padding:18px 40px;font-size:12px}
-.chooser{display:none;grid-template-columns:1fr 1fr;gap:14px;max-width:520px;margin:0 auto;padding:0 16px}
-.chooser.show{display:grid;margin-bottom:90px;animation:rise .8s var(--ease) both}
-.path{padding:36px 16px;border-radius:30px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-b);
-  cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--ink);box-shadow:0 18px 40px rgba(50,25,22,.3);transition:transform .5s var(--ease),box-shadow .4s}
+/* see all: straight to Lashes / Nails */
+.more{max-width:500px;margin:0 auto;padding:6px 18px 0;text-align:center}
+.more small{display:block;font-size:10px;letter-spacing:5px;text-transform:uppercase;opacity:.75;margin-bottom:16px}
+.chooser{display:flex;justify-content:center;gap:10px}
+.path{flex:1 1 0;max-width:220px;min-height:56px;padding:0 16px;border-radius:40px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-b);
+  cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--ink);transition:transform .4s var(--ease),background .3s}
+.path[hidden]{display:none}
 .path:active{transform:scale(.97)}
-@media (hover:hover){.path:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(50,25,22,.32)}}
+@media (hover:hover){.path:hover{background:rgba(255,255,255,.72)}}
+
+/* gentle notice instead of a browser pop-up */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:300;transform:translate(-50%,16px);opacity:0;pointer-events:none;
+  padding:14px 22px;border-radius:40px;background:rgba(255,255,255,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-b);
+  font-size:13px;color:var(--ink);white-space:nowrap;box-shadow:0 10px 26px rgba(50,25,22,.22);transition:opacity .4s ease,transform .5s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* category view */
 .cat{position:fixed;inset:0;z-index:200;background:var(--grad);background-color:var(--edge);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);visibility:hidden;transition:transform .8s var(--ease),visibility 0s .8s;-webkit-overflow-scrolling:touch}
@@ -117,15 +117,15 @@ button{touch-action:manipulation}
 .cat-title{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:30px;letter-spacing:3px;text-align:center;padding:calc(var(--top) + 22px) 70px 0}
 .cat .feed{padding-top:30px}
 
-footer{text-align:center;padding:30px 20px calc(60px + env(safe-area-inset-bottom,0px));font-size:11px;letter-spacing:2px;opacity:.75;line-height:2}
+footer{text-align:center;padding:64px 20px calc(44px + env(safe-area-inset-bottom,0px));font-size:10.5px;letter-spacing:2px;opacity:.7;line-height:2.1}
+.cat footer{padding-top:24px}
 footer a{color:inherit;text-underline-offset:3px}
 
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.shot,.frame{opacity:1!important;transform:none!important;filter:none!important}body{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.shot,.frame{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}body{opacity:1}}
 </style>
 </head>
 <body>
 
-<div class="blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 <div class="back" aria-hidden="true"></div>
 <div class="topfade" aria-hidden="true"></div>
 <div class="header" id="header"><div class="pill">MG</div></div>
@@ -134,12 +134,15 @@ footer a{color:inherit;text-underline-offset:3px}
 
 <main class="feed" id="feed"></main>
 
-<div class="more" id="more"><button class="btn" onclick="showChooser()">Show more</button></div>
-
-<div class="chooser" id="chooser">
-  <button class="path" onclick="openCat('nails')">Nails</button>
-  <button class="path" onclick="openCat('lashes')">Lashes</button>
+<div class="more" id="more">
+  <small>See all</small>
+  <div class="chooser" id="chooser">
+    <button class="path" id="pathLashes" onclick="openCat('lashes')">Lashes</button>
+    <button class="path" id="pathNails" onclick="openCat('nails')" hidden>Nails</button>
+  </div>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <footer>MG · NAILS &amp; LASHES<br>Site by <a href="https://tamany.tech">TAMANY.TECH</a></footer>
 
@@ -192,8 +195,14 @@ function resolveSet(w){
 }
 const available=c=>Promise.all(WORKS[c].map(resolveSet)).then(r=>r.filter(Boolean));
 
+let toastT;
+function toast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2800);
+}
 function wa(text){
-  if(!WHATSAPP){alert("Booking is opening soon. Please check back shortly.");return}
+  if(!WHATSAPP){toast("Booking opens soon. Please check back.");return}
   window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(text),"_blank","noopener");
 }
 function ask(t,type){
@@ -272,12 +281,12 @@ async function initHome(){
 }
 initHome();
 
-/* show more -> category */
-function showChooser(){
-  document.getElementById("more").style.display="none";
-  const c=document.getElementById("chooser");c.classList.add("show");
-  setTimeout(()=>c.scrollIntoView({behavior:"smooth",block:"center"}),150);
-}
+/* "See all" shows a category only once it has photos, so there are no empty pages */
+Promise.all([available("lashes"),available("nails")]).then(([l,n])=>{
+  document.getElementById("pathLashes").hidden=!l.length;
+  document.getElementById("pathNails").hidden=!n.length;
+  document.getElementById("more").hidden=!l.length&&!n.length;
+});
 const cat=document.getElementById("cat");
 let catOpen=false;
 let catToken=0;
